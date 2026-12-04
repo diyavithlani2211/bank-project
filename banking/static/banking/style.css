@@ -1,0 +1,288 @@
+
+/* HOME PAGE */
+
+.hero {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #F3F8F5, #DCEFE3);
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero-tag {
+    color: #21966B;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.hero-content > p:not(.hero-tag) {
+    color: #718078;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-outline {
+    background: transparent;
+    color: #123B32;
+    border: 1px solid #21966B;
+}
+
+.btn-outline:hover {
+    color: white;
+}
+
+.footer {
+    background: #123B32;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+
+/* HOME PAGE DESIGN IMPROVEMENTS */
+
+body {
+    margin: 0;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 65px;
+    padding: 10px 35px;
+    background: #123B32;
+}
+
+.navbar h2 {
+    color: #FFFFFF;
+    margin: 0;
+    font-size: 24px;
+}
+
+.hero {
+    min-height: 75vh;
+    margin: 0;
+    border-radius: 0;
+}
+
+.hero-buttons a {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.hero-buttons .btn {
+    background: #21966B;
+    color: #FFFFFF;
+    border: 1px solid #21966B;
+}
+
+.hero-buttons .btn:hover {
+    background: #123B32;
+    border-color: #123B32;
+}
+
+.hero-buttons .btn-outline {
+    background: transparent;
+    color: #123B32;
+    border: 1px solid #21966B;
+}
+
+.hero-buttons .btn-outline:hover {
+    background: #21966B;
+    color: #FFFFFF;
+}
+
+
+/* LOGIN PAGE */
+
+.auth-container {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+    background: linear-gradient(135deg, #E5F3EA, #F3F8F5);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    background: #FFFFFF;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(18, 59, 50, 0.12);
+    text-align: center;
+}
+
+.bank-icon {
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.auth-card h1 {
+    color: #123B32;
+    margin-bottom: 10px;
+}
+
+.auth-subtitle {
+    color: #718078;
+    margin-bottom: 28px;
+}
+
+.auth-card form {
+    text-align: left;
+}
+
+.auth-card input {
+    margin-top: 8px;
+}
+
+.forgot-link {
+    text-align: right;
+    margin: 10px 0 20px;
+}
+
+.login-btn {
+    width: 100%;
+    background: #21966B;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.login-btn:hover {
+    background: #123B32;
+}
+
+.auth-footer {
+    margin-top: 22px;
+    color: #718078;
+}
+
+.auth-footer a,
+.forgot-link a {
+    color: #21966B;
+    font-weight: bold;
+}
+
+.back-home {
+    display: inline-block;
+    margin-top: 22px;
+    color: #123B32;
+}
+
+.message {
+    color: #21966B;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 25px 20px;
+    }
+}
+
+/* LOGIN FORM - USERNAME & PASSWORD */
+
+.auth-card form {
+    width: 100%;
+    margin-top: 30px;
+}
+
+.auth-card form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #123B32;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.auth-card form input[type="text"],
+.auth-card form input[type="password"] {
+    width: 100%;
+    height: 50px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border: 1.5px solid #D5E5DC;
+    border-radius: 10px;
+    background-color: #F7FBF8;
+    color: #123B32;
+    font-size: 16px;
+    outline: none;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+/* Input Focus Effect */
+.auth-card form input:focus {
+    border-color: #21966B;
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(33, 150, 107, 0.12);
+}
+
+/* Placeholder */
+.auth-card form input::placeholder {
+    color: #9AA9A0;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .auth-card form {
+        width: 100%;
+    }
+
+    .auth-card form input {
+        width: 100%;
+    }
+}
+
+
+/* KHARCHA BANK LOGIN LOGO */
+
+.bank-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 25px;
+}
+
+.bank-icon img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    background: #FFFFFF;
+    padding: 8px;
+    border-radius: 20px;
+    box-shadow: 0 5px 18px rgba(18, 59, 50, 0.12);
+}
+
+.required-star {
+    color: #ff0000 !important;
+    font-weight: 700;
+    display: inline-block;
+}
+

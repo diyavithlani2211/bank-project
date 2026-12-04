@@ -1,0 +1,35 @@
+
+{% extends 'banking/base.html' %}
+
+{% block title %}Home | KHARCHA BANK{% endblock %}
+
+{% block content %}
+
+<nav class="navbar">
+    <h2 style="color:white;">KHARCHA BANK</h2>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="hero-tag">WELCOME TO KHARCHA BANK</p>
+
+        <h1>Banking Made Simple & Secure</h1>
+
+        <p>
+            Manage your money easily with KHARCHA BANK.
+            Deposit, withdraw and manage your account
+            from one simple dashboard.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{% url 'login' %}" class="btn">Login</a>
+            <a href="{% url 'register' %}" class="btn btn-outline">Create Account</a>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <p>© 2026 KHARCHA BANK. All Rights Reserved.</p>
+</footer>
+
+{% endblock %}

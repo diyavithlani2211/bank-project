@@ -1,0 +1,514 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KHARCHA BANK - Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #F3F8F5;
+            color: #26332D;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 80px;
+            background: #123B32;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            color: white;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .menu-btn {
+            background: #21966B;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .bank-name {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .bank-name img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            background: white;
+            border-radius: 10px;
+            padding: 4px;
+        }
+
+        .logout {
+            background: #21966B;
+            color: white;
+            padding: 11px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .logout:hover,
+        .menu-btn:hover {
+            background: #64B88A;
+        }
+
+        /* LAYOUT */
+
+        .layout {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 25px 15px;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+        }
+
+        .sidebar.closed {
+            display: none;
+        }
+
+        .sidebar h3 {
+            color: #123B32;
+            margin-bottom: 25px;
+            padding-left: 12px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #26332D;
+            padding: 14px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #E3F3EA;
+            color: #21966B;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            min-width: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(18,59,50,0.07);
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            color: #123B32;
+            margin-bottom: 25px;
+        }
+
+        /* PERSONAL DETAILS */
+
+        .welcome-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .detail-item {
+            margin-bottom: 20px;
+        }
+
+        .detail-item label {
+            display: block;
+            color: #718078;
+            font-size: 14px;
+            margin-bottom: 7px;
+        }
+
+        .detail-item p {
+            font-weight: bold;
+            color: #123B32;
+            font-size: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        /* BALANCE CARDS */
+
+        .balance-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .balance-box {
+            background: #123B32;
+            color: white;
+            padding: 28px;
+            border-radius: 14px;
+        }
+
+        .balance-box h3 {
+            font-size: 16px;
+            margin-bottom: 18px;
+            color: #B9DCC9;
+        }
+
+        .balance-box h1 {
+            font-size: 30px;
+        }
+
+        /* DEPOSIT AND WITHDRAW */
+
+        .money-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .money-card h3,
+        .atm-card h3 {
+            color: #123B32;
+            margin-bottom: 20px;
+        }
+
+        .money-card input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #D5E5DC;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .money-card input:focus {
+            border-color: #21966B;
+            box-shadow: 0 0 0 3px rgba(33,150,107,0.12);
+        }
+
+        .money-card button,
+        .atm-card button {
+            width: 100%;
+            padding: 13px;
+            background: #21966B;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .money-card button:hover,
+        .atm-card button:hover {
+            background: #123B32;
+        }
+
+        /* MESSAGES */
+
+        .message {
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .message.success {
+            background: #DDF5E5;
+            color: #17633F;
+        }
+
+        .message.error {
+            background: #FCE4E4;
+            color: #A12D2D;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 750px) {
+            .navbar {
+                padding: 0 12px;
+            }
+
+            .bank-name {
+                font-size: 17px;
+                gap: 7px;
+            }
+
+            .bank-name img {
+                width: 40px;
+                height: 40px;
+            }
+
+            .main-content {
+                padding: 15px;
+            }
+
+            .welcome-grid,
+            .balance-section,
+            .money-section {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .sidebar {
+                width: 190px;
+            }
+
+            .logout {
+                padding: 9px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <div class="nav-left">
+
+            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+            <div class="bank-name">
+                <img src="{% static 'banking/images/kharcha-logo.png' %}"
+                     alt="KHARCHA BANK Logo">
+                <span>KHARCHA BANK</span>
+            </div>
+
+        </div>
+
+        <a href="{% url 'logout' %}" class="logout">Logout</a>
+
+    </div>
+
+    <div class="layout">
+
+        <!-- SIDEBAR CLOSED BY DEFAULT -->
+
+        <div class="sidebar closed" id="sidebar">
+
+            <h3>MENU</h3>
+
+            <a href="{% url 'dashboard' %}" class="active">
+                Dashboard
+            </a>
+
+            <a href="{% url 'transaction_history' %}">
+                Transaction History
+            </a>
+
+        </div>
+
+        <!-- MAIN CONTENT -->
+
+        <div class="main-content">
+
+            <!-- DJANGO MESSAGES -->
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- WELCOME CARD -->
+
+            <div class="card welcome">
+
+                <h2>Welcome, {{ customer.user.username }} 👋</h2>
+
+                <div class="welcome-grid">
+
+                    <div class="welcome-column">
+
+                        <div class="detail-item">
+                            <label>Full Name</label>
+                            <p>{{ customer.name }}</p>
+                        </div>
+
+                        <div class="detail-item">
+                            <label>Email Address</label>
+                            <p>{{ customer.email }}</p>
+                        </div>
+
+                    </div>
+
+                    <div class="welcome-column">
+
+                        <div class="detail-item">
+                            <label>Account Number</label>
+                            <p>{{ customer.account_number }}</p>
+                        </div>
+
+                        <div class="detail-item">
+                            <label>Mobile Number</label>
+                            <p>{{ customer.mobile }}</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- BALANCE SECTION -->
+
+            <div class="balance-section">
+
+                <div class="balance-box">
+                    <h3>Total Available Balance</h3>
+                    <h1>₹ {{ customer.balance }}</h1>
+                </div>
+
+                <div class="balance-box">
+                    <h3>Account Type</h3>
+                    <h1>{{ customer.get_account_type_display }}</h1>
+                </div>
+
+            </div>
+
+            <!-- DEPOSIT AND WITHDRAW -->
+
+            <div class="money-section">
+
+                <div class="card money-card">
+
+                    <h3>💰 Deposit Money</h3>
+
+                    <form method="POST" action="{% url 'deposit' %}">
+                        {% csrf_token %}
+
+                        <input
+                            type="number"
+                            name="amount"
+                            placeholder="Enter Deposit Amount"
+                            min="1"
+                            step="0.01"
+                            required
+                        >
+
+                        <input
+                            type="password"
+                            name="atm_pin"
+                            placeholder="Enter 4 Digit ATM PIN"
+                            maxlength="4"
+                            inputmode="numeric"
+                            pattern="[0-9]{4}"
+                            required
+                        >
+
+                        <button type="submit">Deposit Money</button>
+                    </form>
+                </div>
+
+                <div class="card money-card">
+
+                    <h3>💸 Withdraw Money</h3>
+
+                    <form method="POST" action="{% url 'withdraw' %}">
+
+                        {% csrf_token %}
+
+                        <input
+                            type="number"
+                            name="amount"
+                            placeholder="Enter Withdraw Amount"
+                            min="1"
+                            step="0.01"
+                            required
+                        >
+
+                        <input
+                            type="password"
+                            name="atm_pin"
+                            placeholder="Enter 4 Digit ATM PIN"
+                            maxlength="4"
+                            inputmode="numeric"
+                            pattern="[0-9]{4}"
+                            required
+                        >
+
+                        <button type="submit">Withdraw Money</button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <!-- ATM PIN -->
+
+            <div class="card atm-card">
+
+                <h3>🔐 Generate ATM PIN</h3>
+
+                <form method="POST" action="{% url 'generate_pin' %}">
+                    {% csrf_token %}
+                    <button type="submit">Generate ATM PIN</button>
+                </form>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SIDEBAR SCRIPT -->
+
+    <script>
+
+        function toggleMenu() {
+
+            const sidebar = document.getElementById("sidebar");
+
+            sidebar.classList.toggle("closed");
+
+        }
+
+    </script>
+
+</body>
+</html>

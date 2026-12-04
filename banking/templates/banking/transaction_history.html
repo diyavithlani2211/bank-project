@@ -1,0 +1,319 @@
+
+{% load static %}
+{% load tz %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Transaction History - KHARCHA BANK</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #F3F8F5;
+            color: #26332D;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            width: 100%;
+            min-height: 90px;
+            background: #123B32;
+            display: flex;
+            align-items: center;
+            padding: 15px 40px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand img {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+            background: white;
+            border-radius: 12px;
+            padding: 5px;
+        }
+
+        .brand h1 {
+            color: white;
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1150px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .history-card {
+            background: #FFFFFF;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(18, 59, 50, 0.08);
+            border: 1px solid #E1ECE5;
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .history-header h2 {
+            color: #123B32;
+            font-size: 30px;
+        }
+
+        /* BACK BUTTON */
+        .back-btn {
+            display: inline-block;
+            background: #21966B;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #123B32;
+            transform: translateY(-2px);
+        }
+
+        /* TABLE */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        thead {
+            background: #123B32;
+            color: white;
+        }
+
+        th {
+            padding: 17px 15px;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        td {
+            padding: 17px 15px;
+            border-bottom: 1px solid #E1ECE5;
+            font-size: 15px;
+        }
+
+        tbody tr:hover {
+            background: #F3F8F5;
+        }
+
+        /* TRANSACTION BADGES */
+        .deposit {
+            color: #167A50;
+            background: #E2F5E9;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .withdraw {
+            color: #B33B3B;
+            background: #FCE8E8;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .amount {
+            font-weight: 700;
+            color: #123B32;
+        }
+
+        /* EMPTY MESSAGE */
+        .empty-message {
+            text-align: center;
+            padding: 45px 15px;
+            color: #718078;
+            font-size: 17px;
+        }
+
+
+        .navbar {
+            width: 100%;
+            min-height: 90px;
+            background: #123B32;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 40px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .logout-btn {
+            background: #21966B;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #64B88A;
+            color: #123B32;
+        }
+
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .brand h1 {
+                font-size: 22px;
+            }
+
+            .brand img {
+                width: 48px;
+                height: 48px;
+            }
+
+            .history-card {
+                padding: 22px 15px;
+            }
+
+            .history-header h2 {
+                font-size: 24px;
+            }
+
+            .container {
+                margin: 25px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="brand">
+            <img src="{% static 'banking/images/kharcha-logo.png' %}"
+                 alt="KHARCHA BANK Logo">
+
+            <h1>KHARCHA BANK</h1>
+        </div>
+        <a href="{% url 'logout' %}" class="logout-btn">
+            Logout
+        </a>
+    </nav>
+
+
+    <!-- TRANSACTION HISTORY -->
+    <div class="container">
+
+        <div class="history-card">
+
+            <div class="history-header">
+
+                <h2>Transaction History</h2>
+
+                <a href="{% url 'dashboard' %}" class="back-btn">
+                    ← Back to Dashboard
+                </a>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Sr. No.</th>
+                            <th>Transaction Type</th>
+                            <th>Amount</th>
+                            <th>Date & Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for transaction in transactions %}
+
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+
+                            <td>
+                                {% if transaction.transaction_type == "Deposit" %}
+                                    <span class="deposit">Deposit</span>
+                                {% else %}
+                                    <span class="withdraw">Withdraw</span>
+                                {% endif %}
+                            </td>
+
+                            <td class="amount">
+                                ₹{{ transaction.amount }}
+                            </td>
+
+                            <td>
+                                {{ transaction.date|localtime|date:"d M Y, h:i:s A" }}
+                            </td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="4" class="empty-message">
+                                No transactions found yet.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
