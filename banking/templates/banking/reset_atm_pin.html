@@ -1,0 +1,91 @@
+{% extends 'banking/base.html' %}
+{% load static %}
+
+{% block title %}Reset ATM PIN | KHARCHA BANK{% endblock %}
+{% block body_class %}kb-auth-page{% endblock %}
+
+{% block content %}
+<header class="kb-topbar">
+    <div class="kb-topbar-left">
+        <a href="{% url 'dashboard' %}" class="kb-brand">
+            <img src="{% static 'banking/images/kharcha-logo.png' %}" alt="KHARCHA BANK Logo" class="kb-brand-logo">
+            <div class="kb-brand-text">
+                <span class="kb-brand-name">KHARCHA BANK</span>
+                <span class="kb-brand-tag">Reset ATM PIN</span>
+            </div>
+        </a>
+    </div>
+    <div class="kb-topbar-actions">
+        <a href="{% url 'dashboard' %}" class="kb-btn kb-btn-ghost-light kb-btn-sm">Dashboard</a>
+    </div>
+</header>
+
+<main class="kb-auth-main">
+    <div class="kb-auth-card">
+        <div class="kb-auth-header">
+            <div class="kb-auth-badge-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h1>Create New ATM PIN</h1>
+            <p>Choose a new 4-digit ATM PIN for your account</p>
+        </div>
+
+        {% if messages %}
+            <div class="kb-alerts">
+                {% for message in messages %}
+                    <div class="kb-alert {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="kb-form-group">
+                <label class="kb-label" for="id_reset_new_pin">New 4-Digit ATM PIN <span class="required-star">*</span></label>
+                <input
+                    id="id_reset_new_pin"
+                    type="password"
+                    name="new_pin"
+                    class="kb-input mono"
+                    maxlength="4"
+                    minlength="4"
+                    pattern="[0-9]{4}"
+                    inputmode="numeric"
+                    placeholder="••••"
+                    oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,4)"
+                    required
+                >
+            </div>
+
+            <div class="kb-form-group">
+                <label class="kb-label" for="id_reset_confirm_pin">Confirm ATM PIN <span class="required-star">*</span></label>
+                <input
+                    id="id_reset_confirm_pin"
+                    type="password"
+                    name="confirm_pin"
+                    class="kb-input mono"
+                    maxlength="4"
+                    minlength="4"
+                    pattern="[0-9]{4}"
+                    inputmode="numeric"
+                    placeholder="••••"
+                    oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,4)"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="kb-btn kb-btn-primary kb-btn-lg kb-btn-block">
+                Reset ATM PIN
+            </button>
+        </form>
+
+        <div class="kb-auth-footer">
+            <a href="{% url 'dashboard' %}" class="kb-back-link" style="margin-top: 0;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
+                Back to Dashboard
+            </a>
+        </div>
+    </div>
+</main>
+{% endblock %}

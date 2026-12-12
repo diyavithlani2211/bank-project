@@ -1,35 +1,370 @@
 
 {% extends 'banking/base.html' %}
+{% load static %}
 
-{% block title %}Home | KHARCHA BANK{% endblock %}
+{% block title %}KHARCHA BANK — Modern Digital Banking{% endblock %}
 
 {% block content %}
+<header class="kb-topbar">
+    <div class="kb-topbar-left">
+        <a href="{% url 'home' %}" class="kb-brand">
+            <img src="{% static 'banking/images/kharcha-logo.png' %}" alt="KHARCHA BANK Logo" class="kb-brand-logo">
+            <div class="kb-brand-text">
+                <span class="kb-brand-name">KHARCHA BANK</span>
+                <span class="kb-brand-tag">Personal &amp; Digital Banking</span>
+            </div>
+        </a>
+    </div>
+    <nav class="kb-topbar-actions">
+        <a href="{% url 'login' %}" class="kb-btn kb-btn-ghost-light kb-btn-sm">Customer Login</a>
+        <a href="{% url 'register' %}" class="kb-btn kb-btn-primary kb-btn-sm">Open Account</a>
+    </nav>
+</header>
 
-<nav class="navbar">
-    <h2 style="color:white;">KHARCHA BANK</h2>
-</nav>
+<section class="kb-landing-hero">
+    <div class="kb-landing-inner">
+        <div>
+            <div class="kb-pill">
+                <span class="kb-pill-dot"></span>
+                Trusted Digital Banking Platform
+            </div>
 
-<section class="hero">
-    <div class="hero-content">
-        <p class="hero-tag">WELCOME TO KHARCHA BANK</p>
+            <h1 class="kb-hero-title">
+                Smart, Secure Banking <span>Built for Everyday Control</span>
+            </h1>
 
-        <h1>Banking Made Simple & Secure</h1>
+            <p class="kb-hero-desc">
+                Manage your savings and current accounts effortlessly with KHARCHA BANK.
+                Execute instant transfers, OTP-verified deposits and withdrawals, and monitor
+                every transaction in real time from one unified dashboard.
+            </p>
 
-        <p>
-            Manage your money easily with KHARCHA BANK.
-            Deposit, withdraw and manage your account
-            from one simple dashboard.
-        </p>
+            <div class="kb-hero-cta">
+                <a href="{% url 'register' %}" class="kb-btn kb-btn-primary kb-btn-lg">
+                    Create Free Account
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+                <a href="{% url 'login' %}" class="kb-btn kb-btn-outline kb-btn-lg">
+                    Login to Dashboard
+                </a>
+            </div>
 
-        <div class="hero-buttons">
-            <a href="{% url 'login' %}" class="btn">Login</a>
-            <a href="{% url 'register' %}" class="btn btn-outline">Create Account</a>
+            <div class="kb-trust-row">
+                <div class="kb-trust-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                    4-Digit ATM PIN + Email OTP
+                </div>
+                <div class="kb-trust-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    24/7 Instant Transfers
+                </div>
+                <div class="kb-trust-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                    Zero Hidden Fees
+                </div>
+            </div>
+        </div>
+
+        <div class="kb-hero-visual">
+            <div class="kb-bank-card-preview">
+                <div class="kb-card-top">
+                    <div class="kb-card-chip"></div>
+                    <span class="kb-account-badge">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        OTP Protected
+                    </span>
+                </div>
+                <div class="kb-card-bal-label">Unified Account Overview</div>
+                <div class="kb-card-bal-val tabular-nums">₹ 1,48,500.00</div>
+                <div class="kb-card-bottom">
+                    <div>
+                        <div style="font-size: 11px; opacity: 0.75;">ACCOUNT NO.</div>
+                        <div class="mono" style="font-weight: 600;">•••• •••• 4829</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-size: 11px; opacity: 0.75;">ACCOUNT TYPE</div>
+                        <div style="font-weight: 600;">Saving / Current</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kb-mini-stats-grid">
+                <div class="kb-mini-stat">
+                    <div class="kb-mini-stat-label">Verification</div>
+                    <div class="kb-mini-stat-val">2-Step Email OTP</div>
+                </div>
+                <div class="kb-mini-stat">
+                    <div class="kb-mini-stat-label">Ledger Tracking</div>
+                    <div class="kb-mini-stat-val">Real-Time History</div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
-<footer class="footer">
-    <p>© 2026 KHARCHA BANK. All Rights Reserved.</p>
+<section class="kb-features-section">
+    <div class="kb-section-head">
+        <h2>Everything You Need in One Portal</h2>
+        <p>Designed for clarity, speed, and security across every customer and banking operation.</p>
+    </div>
+
+    <div class="kb-features-grid">
+
+        <div class="kb-feature-card kb-clickable-card"
+             role="button" tabindex="0"
+             data-dialog="depositDialog"
+             aria-haspopup="dialog">
+            <div class="kb-feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <h3>Deposits &amp; Withdrawals</h3>
+            <p>Deposit or withdraw funds anytime with ATM PIN authentication and instant 6-digit email OTP confirmation.</p>
+            <span class="kb-card-learn">Click to know more →</span>
+        </div>
+
+        <div class="kb-feature-card kb-clickable-card"
+             role="button" tabindex="0"
+             data-dialog="transferDialog"
+             aria-haspopup="dialog">
+            <div class="kb-feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </div>
+            <h3>Direct Account Transfers</h3>
+            <p>Send funds securely to any registered 10-digit KHARCHA BANK account with atomic balance updates.</p>
+            <span class="kb-card-learn">Click to know more →</span>
+        </div>
+
+        <div class="kb-feature-card kb-clickable-card"
+             role="button" tabindex="0"
+             data-dialog="auditDialog"
+             aria-haspopup="dialog">
+            <div class="kb-feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+            </div>
+            <h3>Complete Audit Trail</h3>
+            <p>Track every deposit, withdrawal, and transfer with timestamps, account references, and clear status tags.</p>
+            <span class="kb-card-learn">Click to know more →</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- DEPOSIT AND WITHDRAWAL DIALOG -->
+<dialog id="depositDialog" class="kb-feature-dialog">
+    <button class="kb-dialog-close" type="button" aria-label="Close">&times;</button>
+    <div class="kb-dialog-icon">₹</div>
+    <h2>Deposits &amp; Withdrawals</h2>
+    <p>Manage your bank balance securely with KHARCHA BANK.</p>
+
+    <div class="kb-dialog-detail">
+        <h3>Deposit Money</h3>
+        <p>Add money to your account after ATM PIN authentication and email OTP verification.</p>
+    </div>
+
+    <div class="kb-dialog-detail">
+        <h3>Withdraw Money</h3>
+        <p>Withdraw money securely after verifying your ATM PIN and 6-digit email OTP.</p>
+    </div>
+
+    <a href="{% url 'login' %}" class="kb-btn kb-btn-primary kb-dialog-action">Login to Continue</a>
+</dialog>
+
+<!-- ACCOUNT TRANSFER DIALOG -->
+<dialog id="transferDialog" class="kb-feature-dialog">
+    <button class="kb-dialog-close" type="button" aria-label="Close">&times;</button>
+    <div class="kb-dialog-icon">↗</div>
+    <h2>Direct Account Transfers</h2>
+    <p>Transfer money to another registered KHARCHA BANK customer.</p>
+
+    <div class="kb-dialog-detail">
+        <h3>Secure Money Transfer</h3>
+        <p>Enter the receiver's 10-digit account number and transfer amount.</p>
+    </div>
+
+    <div class="kb-dialog-detail">
+        <h3>ATM PIN Verification</h3>
+        <p>Verify your ATM PIN before completing the transfer.</p>
+    </div>
+
+    <a href="{% url 'login' %}" class="kb-btn kb-btn-primary kb-dialog-action">Login to Continue</a>
+</dialog>
+
+<!-- TRANSACTION HISTORY DIALOG -->
+<dialog id="auditDialog" class="kb-feature-dialog">
+    <button class="kb-dialog-close" type="button" aria-label="Close">&times;</button>
+    <div class="kb-dialog-icon">▤</div>
+    <h2>Complete Audit Trail</h2>
+    <p>View your account transaction records in one place.</p>
+
+    <div class="kb-dialog-detail">
+        <h3>Transaction History</h3>
+        <p>View deposits, withdrawals, and transfers made from your account.</p>
+    </div>
+
+    <div class="kb-dialog-detail">
+        <h3>Transaction Details</h3>
+        <p>Check transaction amount, date, time, and transaction type.</p>
+    </div>
+
+    <a href="{% url 'login' %}" class="kb-btn kb-btn-primary kb-dialog-action">Login to Continue</a>
+</dialog>
+
+<footer class="kb-footer">
+    <div class="kb-footer-inner">
+        <span>&copy; 2026 KHARCHA BANK. All Rights Reserved.</span>
+        <div style="display: flex; gap: 20px;">
+            <a href="{% url 'login' %}">Customer Login</a>
+            <a href="{% url 'register' %}">Open Account</a>
+            <a href="{% url 'admin_login' %}">Admin Portal</a>
+        </div>
+    </div>
 </footer>
 
+<style>
+.kb-clickable-card {
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.kb-clickable-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(18, 59, 50, 0.13);
+}
+
+.kb-clickable-card:focus-visible {
+    outline: 3px solid #21966B;
+    outline-offset: 4px;
+}
+
+.kb-card-learn {
+    display: inline-block;
+    margin-top: 14px;
+    color: #21966B;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.kb-feature-dialog {
+    width: min(92%, 480px);
+    border: none;
+    border-radius: 20px;
+    padding: 30px;
+    color: #123B32;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    position: relative;
+}
+
+.kb-feature-dialog::backdrop {
+    background: rgba(5, 28, 23, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+.kb-dialog-close {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    border: none;
+    background: transparent;
+    color: #45645c;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.kb-dialog-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    background: #e5f5ef;
+    color: #21966B;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.kb-feature-dialog h2 {
+    font-size: 23px;
+    margin: 0 0 10px;
+}
+
+.kb-feature-dialog > p {
+    color: #65756f;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.kb-dialog-detail {
+    background: #f3f8f5;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 12px 0;
+}
+
+.kb-dialog-detail h3 {
+    font-size: 16px;
+    margin: 0 0 6px;
+}
+
+.kb-dialog-detail p {
+    color: #65756f;
+    font-size: 14px;
+    line-height: 1.55;
+    margin: 0;
+}
+
+.kb-dialog-action {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 18px;
+    width: 100%;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const cards = document.querySelectorAll(".kb-clickable-card");
+
+    cards.forEach(function (card) {
+
+        function openFeatureDialog() {
+            const dialogId = card.getAttribute("data-dialog");
+            const dialog = document.getElementById(dialogId);
+
+            if (dialog) {
+                dialog.showModal();
+            }
+        }
+
+        card.addEventListener("click", openFeatureDialog);
+
+        card.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openFeatureDialog();
+            }
+        });
+    });
+
+    document.querySelectorAll(".kb-dialog-close").forEach(function (button) {
+        button.addEventListener("click", function () {
+            button.closest("dialog").close();
+        });
+    });
+
+    document.querySelectorAll(".kb-feature-dialog").forEach(function (dialog) {
+        dialog.addEventListener("click", function (event) {
+            if (event.target === dialog) {
+                dialog.close();
+            }
+        });
+    });
+
+});
+</script>
 {% endblock %}

@@ -1,0 +1,199 @@
+{% extends 'banking/base.html' %}
+{% load static %}
+
+{% block title %}Customer Details | KHARCHA BANK{% endblock %}
+
+{% block content %}
+<header class="kb-topbar">
+    <div class="kb-topbar-left">
+        <a href="{% url 'admin_dashboard' %}" class="kb-brand">
+            <img src="{% static 'banking/images/kharcha-logo.png' %}" alt="KHARCHA BANK Logo" class="kb-brand-logo">
+            <div class="kb-brand-text">
+                <span class="kb-brand-name">KHARCHA BANK</span>
+                <span class="kb-brand-tag">Admin Customer Audit</span>
+            </div>
+        </a>
+    </div>
+    <div class="kb-topbar-actions">
+        <a href="{% url 'admin_dashboard' %}" class="kb-btn kb-btn-ghost-light kb-btn-sm">&larr; Back to Dashboard</a>
+    </div>
+</header>
+
+{% if password_required %}
+<div class="kb-modal-overlay">
+    <div class="kb-modal-card">
+        <div class="kb-auth-header" style="margin-bottom: 20px;">
+            <div class="kb-auth-badge-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h1 style="font-size: 21px;">Admin Re-Authentication</h1>
+            <p>Confirm your administrator password to inspect sensitive customer KYC and transaction records.</p>
+        </div>
+
+        {% if error %}
+            <div class="kb-alerts">
+                <div class="kb-alert error">{{ error }}</div>
+            </div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'admin_customer_detail' account_number %}">
+            {% csrf_token %}
+            <div class="kb-form-group">
+                <label class="kb-label" for="id_verify_admin_pass">Admin Password</label>
+                <input
+                    id="id_verify_admin_pass"
+                    type="password"
+                    name="admin_password"
+                    class="kb-input"
+                    placeholder="Enter admin password"
+                    autocomplete="current-password"
+                    required
+                    autofocus
+                >
+            </div>
+
+            <button type="submit" class="kb-btn kb-btn-primary kb-btn-lg kb-btn-block">
+                Verify &amp; Unlock Record
+            </button>
+        </form>
+
+        <div class="kb-auth-footer">
+            <a href="{% url 'admin_dashboard' %}" class="kb-back-link" style="margin-top: 0;">Cancel &amp; Return</a>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% if show_details %}
+<main class="kb-main">
+    <div class="kb-page-header">
+        <div>
+            <h1 class="kb-page-title">{{ customer.name }}</h1>
+            <p class="kb-page-subtitle">Account <span class="mono">{{ customer.account_number }}</span> &bull; {{ customer.account_type }} Account</p>
+        </div>
+        <a href="{% url 'admin_dashboard' %}" class="kb-btn kb-btn-outline kb-btn-sm">&larr; Back to Admin Dashboard</a>
+    </div>
+
+    <section class="kb-card">
+        <div class="kb-card-header">
+            <div class="kb-card-title">
+                <span class="kb-card-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </span>
+                Customer KYC &amp; Account Information
+            </div>
+            <span class="kb-badge kb-badge-deposit">Balance: ₹{{ customer.balance }}</span>
+        </div>
+
+        <div class="kb-kv-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;">
+            <div class="kb-detail-tile">
+                <label>Customer Name</label>
+                <p>{{ customer.name }}</p>
+            </div>
+            <div class="kb-detail-tile">
+                <label>Account Number</label>
+                <p class="mono">{{ customer.account_number }}</p>
+            </div>
+            <div class="kb-detail-tile">
+                <label>Mobile Number</label>
+                <p class="mono">{{ mobile }}</p>
+            </div>
+            <div class="kb-detail-tile">
+                <label>Email Address</label>
+                <p>{{ customer.email }}</p>
+            </div>
+            <div class="kb-detail-tile">
+                <label>Aadhaar Number</label>
+                <p class="mono">{{ masked_aadhaar }}</p>
+            </div>
+            <div class="kb-detail-tile">
+                <label>City</label>
+                <p>{{ customer.city }}</p>
+            </div>
+            <div class="kb-detail-tile">
+                <label>State</label>
+                <p>{{ customer.state }}</p>
+            </div>
+            <div class="kb-detail-tile">
+                <label>Gender</label>
+                <p>{{ customer.gender }}</p>
+            </div>
+            <div class="kb-detail-tile">
+                <label>Account Type</label>
+                <p>{{ customer.account_type }}</p>
+            </div>
+            <div class="kb-detail-tile">
+                <label>Available Balance</label>
+                <p class="tabular-nums" style="color: var(--kb-accent-hover);">₹{{ customer.balance }}</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="kb-card" style="margin-bottom: 0;">
+        <div class="kb-card-header">
+            <div class="kb-card-title">
+                <span class="kb-card-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </span>
+                Customer Transaction History
+            </div>
+        </div>
+
+        <div class="kb-table-wrap">
+            <table class="kb-table">
+                <thead>
+                    <tr>
+                        <th>Transaction Type</th>
+                        <th>From Account</th>
+                        <th>To Account</th>
+                        <th>Amount</th>
+                        <th>Date &amp; Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in transactions %}
+                    <tr>
+                        <td>
+                            {% if item.transaction_type == "Transfer" %}
+                                {% if item.customer_id == customer.id %}
+                                    <span class="kb-badge kb-badge-sent">Money Sent</span>
+                                {% else %}
+                                    <span class="kb-badge kb-badge-received">Money Received</span>
+                                {% endif %}
+                            {% elif item.transaction_type == "Deposit" %}
+                                <span class="kb-badge kb-badge-deposit">Deposit</span>
+                            {% else %}
+                                <span class="kb-badge kb-badge-withdraw">Withdraw</span>
+                            {% endif %}
+                        </td>
+                        <td class="mono">
+                            {% if item.transaction_type == "Deposit" %}
+                                External
+                            {% else %}
+                                {{ item.customer.account_number }}
+                            {% endif %}
+                        </td>
+                        <td class="mono">
+                            {% if item.transaction_type == "Transfer" and item.to_customer %}
+                                {{ item.to_customer.account_number }}
+                            {% elif item.transaction_type == "Withdraw" %}
+                                External
+                            {% else %}
+                                &mdash;
+                            {% endif %}
+                        </td>
+                        <td class="tabular-nums" style="font-weight: 700;">₹{{ item.amount }}</td>
+                        <td style="color: var(--kb-text-secondary);">{{ item.date|date:"d M Y, h:i A" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="kb-empty-state">No transactions available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+{% endif %}
+{% endblock %}

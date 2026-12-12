@@ -1,0 +1,86 @@
+{% extends 'banking/base.html' %}
+{% load static %}
+
+{% block title %}Verify Transaction OTP | KHARCHA BANK{% endblock %}
+{% block body_class %}kb-auth-page{% endblock %}
+
+{% block content %}
+<header class="kb-topbar">
+    <div class="kb-topbar-left">
+        <a href="{% url 'dashboard' %}" class="kb-brand">
+            <img src="{% static 'banking/images/kharcha-logo.png' %}" alt="KHARCHA BANK Logo" class="kb-brand-logo">
+            <div class="kb-brand-text">
+                <span class="kb-brand-name">KHARCHA BANK</span>
+                <span class="kb-brand-tag">2-Step Transaction Verification</span>
+            </div>
+        </a>
+    </div>
+    <div class="kb-topbar-actions">
+        <a href="{% url 'dashboard' %}" class="kb-btn kb-btn-ghost-light kb-btn-sm">Cancel</a>
+    </div>
+</header>
+
+<main class="kb-auth-main">
+    <div class="kb-auth-card">
+        <div class="kb-auth-header">
+            <div class="kb-auth-badge-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h1>Verify Transaction OTP</h1>
+            <p>Enter the 6-digit code sent to your registered email address</p>
+        </div>
+
+        <div class="kb-otp-summary">
+            <div class="kb-otp-summary-item">
+                <span>Transaction Type</span>
+                <strong>{{ otp_record.transaction_type }}</strong>
+            </div>
+            <div class="kb-otp-summary-item">
+                <span>Amount</span>
+                <strong class="tabular-nums">₹{{ otp_record.amount }}</strong>
+            </div>
+        </div>
+
+        {% if messages %}
+            <div class="kb-alerts">
+                {% for message in messages %}
+                    <div class="kb-alert {{ message.tags|default:'warning' }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="kb-form-group">
+                <label class="kb-label" for="id_tx_otp">6-Digit OTP <span class="required-star">*</span></label>
+                <input
+                    id="id_tx_otp"
+                    type="text"
+                    name="otp"
+                    class="kb-input kb-otp-input"
+                    placeholder="••••••"
+                    maxlength="6"
+                    minlength="6"
+                    pattern="[0-9]{6}"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,6)"
+                    required
+                    autofocus
+                >
+            </div>
+
+            <button type="submit" class="kb-btn kb-btn-primary kb-btn-lg kb-btn-block">
+                Confirm &amp; Complete {{ otp_record.transaction_type }}
+            </button>
+        </form>
+
+        <div class="kb-auth-footer">
+            <a href="{% url 'dashboard' %}" class="kb-back-link" style="margin-top: 0;">
+                Cancel and Return to Dashboard
+            </a>
+        </div>
+    </div>
+</main>
+{% endblock %}

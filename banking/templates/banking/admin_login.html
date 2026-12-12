@@ -1,125 +1,65 @@
-
+{% extends 'banking/base.html' %}
 {% load static %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block title %}Admin Login | KHARCHA BANK{% endblock %}
+{% block body_class %}kb-auth-page{% endblock %}
 
-    <title>Admin Login | KHARCHA BANK</title>
+{% block content %}
+<header class="kb-topbar">
+    <div class="kb-topbar-left">
+        <a href="{% url 'home' %}" class="kb-brand">
+            <img src="{% static 'banking/images/kharcha-logo.png' %}" alt="KHARCHA BANK Logo" class="kb-brand-logo">
+            <div class="kb-brand-text">
+                <span class="kb-brand-name">KHARCHA BANK</span>
+                <span class="kb-brand-tag">Administrator Console</span>
+            </div>
+        </a>
+    </div>
+    <div class="kb-topbar-actions">
+        <a href="{% url 'home' %}" class="kb-btn kb-btn-ghost-light kb-btn-sm">Back to Home</a>
+    </div>
+</header>
 
-    <link rel="stylesheet" href="{% static 'banking/style.css' %}">
-
-    <style>
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #F3F8F5;
-            font-family: Arial, sans-serif;
-        }
-
-        .admin-login-container {
-            width: 350px;
-            max-width: 90%;
-            background: white;
-            padding: 35px;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.10);
-            text-align: center;
-        }
-
-        .admin-login-container h2 {
-            color: #123B32;
-            margin-bottom: 8px;
-        }
-
-        .admin-login-container p {
-            color: #666;
-            margin-bottom: 25px;
-        }
-
-        .admin-login-container input {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 13px;
-            margin: 10px 0;
-            border: 1px solid #ccc;
-            border-radius: 7px;
-            font-size: 15px;
-        }
-
-        .admin-login-container button {
-            width: 100%;
-            padding: 13px;
-            margin-top: 15px;
-            background: #21966B;
-            color: white;
-            border: none;
-            border-radius: 7px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        .admin-login-container button:hover {
-            background: #123B32;
-        }
-
-        .error {
-            color: red;
-            font-size: 14px;
-        }
-
-        .back-link {
-            display: block;
-            margin-top: 20px;
-            color: #21966B;
-            text-decoration: none;
-        }
-    </style>
-</head>
-
-<body>
-
-    <div class="admin-login-container">
-
-        <h2>KHARCHA BANK</h2>
-
-        <p>Administrator Login</p>
+<main class="kb-auth-main">
+    <div class="kb-auth-card">
+        <div class="kb-auth-header">
+            <div class="kb-auth-badge-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h1>Administrator Sign In</h1>
+            <p>Restricted access for authorized KHARCHA BANK staff only</p>
+        </div>
 
         {% if error %}
-            <div class="error">{{ error }}</div>
+            <div class="kb-alerts">
+                <div class="kb-alert error">{{ error }}</div>
+            </div>
         {% endif %}
 
         <form method="POST">
             {% csrf_token %}
 
-            <input
-                type="text"
-                name="username"
-                placeholder="Admin Username"
-                required
-            >
+            <div class="kb-form-group">
+                <label class="kb-label" for="id_admin_user">Admin Username <span class="required-star">*</span></label>
+                <input id="id_admin_user" type="text" name="username" class="kb-input" placeholder="Enter staff username" autocomplete="username" required>
+            </div>
 
-            <input
-                type="password"
-                name="password"
-                placeholder="Admin Password"
-                required
-            >
+            <div class="kb-form-group">
+                <label class="kb-label" for="id_admin_pass">Admin Password <span class="required-star">*</span></label>
+                <input id="id_admin_pass" type="password" name="password" class="kb-input" placeholder="Enter staff password" autocomplete="current-password" required>
+            </div>
 
-            <button type="submit">Admin Login</button>
-
+            <button type="submit" class="kb-btn kb-btn-dark kb-btn-lg kb-btn-block">
+                Sign In to Admin Portal
+            </button>
         </form>
 
-        <a href="{% url 'home' %}" class="back-link">
-            Back to Home
-        </a>
-
+        <div class="kb-auth-footer">
+            <a href="{% url 'home' %}" class="kb-back-link" style="margin-top: 0;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
+                Return to Public Site
+            </a>
+        </div>
     </div>
-
-</body>
-</html>
+</main>
+{% endblock %}

@@ -1,72 +1,183 @@
-
 {% extends 'banking/base.html' %}
-
-{% block title %}Login | KHARCHA BANK{% endblock %}
 {% load static %}
+
+{% block title %}Customer Login | KHARCHA BANK{% endblock %}
+
 {% block content %}
-
-<div class="auth-container">
-
-    <div class="auth-card">
-
-        <div class="bank-icon">
-            <img src="{% static 'banking/images/kharcha-logo.png' %}"
-                alt="KHARCHA BANK Logo">
-        </div>
-        <h1>Welcome Back!</h1>
-
-        <p class="auth-subtitle">
-            Login to your KHARCHA BANK account
-        </p>
-
-        {% if messages %}
-            {% for message in messages %}
-                <p class="message">{{ message }}</p>
-            {% endfor %}
-        {% endif %}
-
-        <form method="POST">
-            {% csrf_token %}
-
-            <div class="form-group">
-                <label>Username</label>
-                <input type="text"
-                       name="username"
-                       placeholder="Enter your username"
-                       required>
-            </div>
-
-            <div class="form-group">
-                <label>Password</label>
-                <input type="password"
-                       name="password"
-                       placeholder="Enter your password"
-                       required>
-            </div>
-
-            <div class="forgot-link">
-                <a href="{% url 'forgot_password' %}">
-                    Forgot Password?
-                </a>
-            </div>
-
-            <button type="submit" class="login-btn">
-                Login to Account
-            </button>
-
-        </form>
-
-        <div class="auth-footer">
-            Don't have an account?
-            <a href="{% url 'register' %}">Create Account</a>
+<div class="kb-split-auth">
+    <!-- LEFT BRAND & SECURITY PANEL -->
+    <aside class="kb-split-aside">
+        <div>
+            <a href="{% url 'home' %}" class="kb-brand">
+                <img src="{% static 'banking/images/kharcha-logo.png' %}" alt="KHARCHA BANK Logo" class="kb-brand-logo">
+                <div class="kb-brand-text">
+                    <span class="kb-brand-name">KHARCHA BANK</span>
+                    <span class="kb-brand-tag">Digital Banking Portal</span>
+                </div>
+            </a>
         </div>
 
-        <a href="{% url 'home' %}" class="back-home">
-            ← Back to Home
-        </a>
+        <div class="kb-aside-content">
+            <div class="kb-aside-eyebrow">
+                <span class="kb-pill-dot"></span>
+                Bank-Grade Protection
+            </div>
 
-    </div>
+            <h2 class="kb-aside-title">
+                Your finances, protected at every step.
+            </h2>
 
+            <p class="kb-aside-subtitle">
+                Access your savings or current account, verify high-value deposits and withdrawals via OTP, and track every rupee in real time.
+            </p>
+
+            <div class="kb-aside-list">
+                <div class="kb-aside-item">
+                    <div class="kb-aside-item-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                    </div>
+                    <div>
+                        <strong>Two-Factor Transaction Security</strong>
+                        <span>4-digit ATM PIN plus 6-digit email OTP verification for deposits &amp; withdrawals.</span>
+                    </div>
+                </div>
+
+                <div class="kb-aside-item">
+                    <div class="kb-aside-item-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                    </div>
+                    <div>
+                        <strong>Instant Account-to-Account Transfers</strong>
+                        <span>Send funds directly to any 10-digit KHARCHA BANK account with atomic settlement.</span>
+                    </div>
+                </div>
+
+                <div class="kb-aside-item">
+                    <div class="kb-aside-item-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    </div>
+                    <div>
+                        <strong>Live Audit Statement</strong>
+                        <span>Downloadable-ready ledger view with exact timestamps and transaction badges.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kb-aside-footer">
+            <span>&copy; 2026 KHARCHA BANK</span>
+            <span>256-Bit Encrypted Session</span>
+        </div>
+    </aside>
+
+    <!-- RIGHT SIGN-IN WORKSPACE -->
+    <section class="kb-split-panel">
+        <div class="kb-split-panel-top">
+            <a href="{% url 'home' %}" class="kb-back-link" style="margin-top: 0;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
+                Back to Home
+            </a>
+            <div style="font-size: 13.5px; color: var(--kb-text-secondary);">
+                New here? <a href="{% url 'register' %}" style="font-weight: 700;">Open an account</a>
+            </div>
+        </div>
+
+        <div class="kb-split-panel-body">
+            <div class="kb-split-form-box">
+                <div class="kb-split-form-head">
+                    <h1>Welcome Back</h1>
+                    <p>Sign in with your KHARCHA BANK credentials to continue.</p>
+                </div>
+
+                {% if error %}
+                    <div class="kb-alerts">
+                        <div class="kb-alert error">{{ error }}</div>
+                    </div>
+                {% endif %}
+
+                {% if messages %}
+                    <div class="kb-alerts">
+                        {% for message in messages %}
+                            <div class="kb-alert {{ message.tags }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="kb-form-group">
+                        <label class="kb-label" for="id_username">Username <span class="required-star">*</span></label>
+                        <div class="kb-input-icon-wrap">
+                            <span class="kb-input-leading-icon">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            </span>
+                            <input
+                                id="id_username"
+                                type="text"
+                                name="username"
+                                class="kb-input"
+                                placeholder="Enter your username"
+                                autocomplete="username"
+                                required
+                                autofocus
+                            >
+                        </div>
+                    </div>
+
+                    <div class="kb-form-group">
+                        <label class="kb-label" for="id_password">Password <span class="required-star">*</span></label>
+                        <div class="kb-input-icon-wrap has-trailing">
+                            <span class="kb-input-leading-icon">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            </span>
+                            <input
+                                id="id_password"
+                                type="password"
+                                name="password"
+                                class="kb-input"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+                            <button type="button" class="kb-eye-btn" onclick="togglePassword('id_password', this)" aria-label="Toggle password visibility">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="kb-auth-row-between">
+                        <span style="display: inline-flex; align-items: center; gap: 6px; color: var(--kb-text-muted); font-size: 12.5px;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: var(--kb-accent);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            Encrypted Login
+                        </span>
+                        <a href="{% url 'forgot_password' %}" style="font-weight: 600;">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="kb-btn kb-btn-primary kb-btn-lg kb-btn-block">
+                        Sign In to Dashboard
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </button>
+                </form>
+
+                <div class="kb-auth-footer">
+                    Don't have a KHARCHA BANK account?
+                    <a href="{% url 'register' %}">Create Account</a>
+                </div>
+            </div>
+        </div>
+    </section>
 </div>
+{% endblock %}
 
+{% block extra_scripts %}
+<script>
+function togglePassword(inputId, btn) {
+    const input = document.getElementById(inputId);
+    if (!input) return;
+    const isPass = input.type === 'password';
+    input.type = isPass ? 'text' : 'password';
+    btn.setAttribute('aria-pressed', isPass ? 'true' : 'false');
+}
+</script>
 {% endblock %}

@@ -1,260 +1,218 @@
-
+{% extends 'banking/base.html' %}
 {% load static %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block title %}Admin Dashboard | KHARCHA BANK{% endblock %}
 
-    <title>Admin Dashboard | KHARCHA BANK</title>
+{% block content %}
+<header class="kb-topbar">
+    <div class="kb-topbar-left">
+        <a href="{% url 'admin_dashboard' %}" class="kb-brand">
+            <img src="{% static 'banking/images/kharcha-logo.png' %}" alt="KHARCHA BANK Logo" class="kb-brand-logo">
+            <div class="kb-brand-text">
+                <span class="kb-brand-name">KHARCHA BANK</span>
+                <span class="kb-brand-tag">Admin Operations Console</span>
+            </div>
+        </a>
+    </div>
 
-    <link rel="stylesheet" href="{% static 'banking/style.css' %}">
-
-    <style>
-        body {
-            margin: 0;
-            background: #F3F8F5;
-            font-family: Arial, sans-serif;
-            color: #26332D;
-        }
-
-        .navbar {
-            background: #123B32;
-            color: white;
-            padding: 18px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .navbar h2 {
-            margin: 0;
-        }
-
-        .logout-btn {
-            background: #21966B;
-            color: white;
-            padding: 10px 18px;
-            border-radius: 6px;
-            text-decoration: none;
-        }
-
-        .container {
-            padding: 30px;
-        }
-
-        .welcome {
-            color: #123B32;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin: 25px 0;
-        }
-
-        .stat-card {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-        }
-
-        .stat-card h3 {
-            color: #666;
-            margin-top: 0;
-        }
-
-        .stat-card h1 {
-            color: #21966B;
-            margin-bottom: 0;
-        }
-
-        .table-section {
-            background: white;
-            padding: 22px;
-            border-radius: 12px;
-            margin-top: 25px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-            overflow-x: auto;
-        }
-
-        .table-section h2 {
-            color: #123B32;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 650px;
-        }
-
-        th, td {
-            padding: 13px;
-            border-bottom: 1px solid #ddd;
-            text-align: left;
-        }
-
-        th {
-            background: #E6F3EC;
-            color: #123B32;
-        }
-
-        tr:hover {
-            background: #F7FBF8;
-        }
-
-        .empty {
-            text-align: center;
-            color: #777;
-            padding: 20px;
-        }
-
-        @media(max-width: 600px) {
-            .navbar {
-                padding: 15px;
-            }
-
-            .navbar h2 {
-                font-size: 18px;
-            }
-
-            .container {
-                padding: 15px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-    <!-- NAVBAR -->
-    <div class="navbar">
-
-        <h2>KHARCHA BANK | ADMIN</h2>
-
-        <a href="{% url 'admin_logout' %}" class="logout-btn">
+    <div class="kb-topbar-actions">
+        <a href="{% url 'admin_logout' %}" class="kb-btn kb-btn-ghost-light kb-btn-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
             Logout
         </a>
+    </div>
+</header>
 
+<main class="kb-main">
+    <div class="kb-page-header">
+        <div>
+            <h1 class="kb-page-title">Bank Administration Overview</h1>
+            <p class="kb-page-subtitle">Inspect customer accounts, audit transactions, and monitor platform volume.</p>
+        </div>
     </div>
 
-    <div class="container">
+    <!-- KPI CARDS -->
+    <section class="kb-kpi-grid">
+        <div class="kb-kpi-card">
+            <div>
+                <div class="kb-kpi-label">Total Registered Customers</div>
+                <div class="kb-kpi-value tabular-nums">{{ total_customers }}</div>
+            </div>
+            <div class="kb-kpi-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+        </div>
 
-        <h1 class="welcome">Welcome, Administrator!</h1>
+        <div class="kb-kpi-card">
+            <div>
+                <div class="kb-kpi-label">Total Processed Transactions</div>
+                <div class="kb-kpi-value tabular-nums">{{ total_transactions }}</div>
+            </div>
+            <div class="kb-kpi-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+        </div>
+    </section>
 
-        <p>Manage customers and banking transactions.</p>
-
-        <!-- STATISTICS -->
-        <div class="stats">
-
-            <div class="stat-card">
-                <h3>Total Customers</h3>
-                <h1>{{ total_customers }}</h1>
+    <!-- SEARCH WORKSPACE -->
+    <section class="kb-admin-search-grid">
+        <!-- ACCOUNT SEARCH -->
+        <div class="kb-card">
+            <div class="kb-card-header">
+                <div class="kb-card-title">
+                    <span class="kb-card-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    </span>
+                    Search Registered Account
+                </div>
             </div>
 
-            <div class="stat-card">
-                <h3>Total Transactions</h3>
-                <h1>{{ total_transactions }}</h1>
+            <form method="GET" action="{% url 'admin_dashboard' %}" class="kb-search-inline">
+                <input
+                    type="text"
+                    name="account_number"
+                    class="kb-input mono"
+                    placeholder="Enter 10-digit account number"
+                    value="{{ account_number }}"
+                    maxlength="10"
+                    pattern="[0-9]{10}"
+                    required
+                >
+                <button type="submit" class="kb-btn kb-btn-primary">Search</button>
+            </form>
+
+            {% if error %}
+                <div class="kb-alert error">{{ error }}</div>
+            {% endif %}
+
+            {% if searched_customer %}
+                <div class="kb-result-box">
+                    <div class="kb-result-box-header">
+                        <strong style="color: var(--kb-primary);">Customer Summary</strong>
+                        <a href="{% url 'admin_customer_detail' searched_customer.account_number %}" class="kb-btn kb-btn-outline kb-btn-sm">
+                            Full Details &amp; KYC &rarr;
+                        </a>
+                    </div>
+
+                    <div class="kb-kv-grid">
+                        <div class="kb-kv-item">
+                            <small>Account Number</small>
+                            <span class="mono">{{ searched_customer.account_number }}</span>
+                        </div>
+                        <div class="kb-kv-item">
+                            <small>Full Name</small>
+                            <span>{{ searched_customer.name }}</span>
+                        </div>
+                        <div class="kb-kv-item">
+                            <small>Mobile</small>
+                            <span class="mono">{{ searched_customer.get_mobile }}</span>
+                        </div>
+                        <div class="kb-kv-item">
+                            <small>Email</small>
+                            <span>{{ searched_customer.email }}</span>
+                        </div>
+                        <div class="kb-kv-item">
+                            <small>Account Type</small>
+                            <span>{{ searched_customer.account_type }}</span>
+                        </div>
+                        <div class="kb-kv-item">
+                            <small>Available Balance</small>
+                            <span class="tabular-nums" style="color: var(--kb-accent-hover);">₹{{ searched_customer.balance }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kb-table-wrap" style="margin-top: 16px;">
+                    <table class="kb-table" style="min-width: 420px;">
+                        <thead>
+                            <tr>
+                                <th>Tx ID</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in account_transactions %}
+                            <tr>
+                                <td class="mono">#{{ item.id }}</td>
+                                <td>{{ item.transaction_type }}</td>
+                                <td class="tabular-nums" style="font-weight: 700;">₹{{ item.amount }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="3" class="kb-empty-state">No transactions found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- TRANSACTION SEARCH -->
+        <div class="kb-card">
+            <div class="kb-card-header">
+                <div class="kb-card-title">
+                    <span class="kb-card-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/></svg>
+                    </span>
+                    Lookup Transaction by ID
+                </div>
             </div>
 
+            <form method="GET" action="{% url 'admin_dashboard' %}" class="kb-search-inline">
+                <input
+                    type="number"
+                    name="transaction_number"
+                    class="kb-input mono"
+                    placeholder="Enter transaction ID"
+                    value="{{ transaction_number }}"
+                    min="1"
+                    required
+                >
+                <button type="submit" class="kb-btn kb-btn-primary">Lookup</button>
+            </form>
+
+            {% if transaction_error %}
+                <div class="kb-alert error">{{ transaction_error }}</div>
+            {% endif %}
+
+            {% if searched_transaction %}
+                <div class="kb-result-box">
+                    <div class="kb-result-box-header">
+                        <strong style="color: var(--kb-primary);">Transaction #{{ searched_transaction.id }}</strong>
+                        <span class="kb-badge kb-badge-received">{{ searched_transaction.transaction_type }}</span>
+                    </div>
+
+                    <div class="kb-kv-grid">
+                        <div class="kb-kv-item">
+                            <small>From Account</small>
+                            <span class="mono">{{ searched_transaction.customer.account_number|default:"External" }}</span>
+                        </div>
+                        <div class="kb-kv-item">
+                            <small>To Account</small>
+                            <span class="mono">
+                                {% if searched_transaction.to_customer %}
+                                    {{ searched_transaction.to_customer.account_number }}
+                                {% elif searched_transaction.transaction_type == "Deposit" %}
+                                    External
+                                {% else %}
+                                    &mdash;
+                                {% endif %}
+                            </span>
+                        </div>
+                        <div class="kb-kv-item">
+                            <small>Amount</small>
+                            <span class="tabular-nums" style="color: var(--kb-accent-hover);">₹{{ searched_transaction.amount }}</span>
+                        </div>
+                        <div class="kb-kv-item">
+                            <small>Date &amp; Time</small>
+                            <span>{{ searched_transaction.date|date:"d M Y, h:i A" }}</span>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
         </div>
-
-        <!-- CUSTOMER TABLE -->
-        <div class="table-section">
-
-            <h2>Registered Customers</h2>
-
-            <table>
-
-                <thead>
-                    <tr>
-                        <th>Account Number</th>
-                        <th>Name</th>
-                        <th>Mobile</th>
-                        <th>Email</th>
-                        <th>Account Type</th>
-                        <th>Balance</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    {% for customer in customers %}
-
-                    <tr>
-                        <td>{{ customer.account_number }}</td>
-                        <td>{{ customer.name }}</td>
-                        <td>{{ customer.mobile }}</td>
-                        <td>{{ customer.email }}</td>
-                        <td>{{ customer.account_type }}</td>
-                        <td>₹{{ customer.balance }}</td>
-                    </tr>
-
-                    {% empty %}
-
-                    <tr>
-                        <td colspan="6" class="empty">
-                            No customers registered yet.
-                        </td>
-                    </tr>
-
-                    {% endfor %}
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-        <!-- TRANSACTION TABLE -->
-        <div class="table-section">
-
-            <h2>All Transactions</h2>
-
-            <table>
-
-                <thead>
-                    <tr>
-                        <th>Customer Name</th>
-                        <th>Account Number</th>
-                        <th>Transaction Type</th>
-                        <th>Amount</th>
-                        <th>Date</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    {% for item in transactions %}
-
-                    <tr>
-                        <td>{{ item.customer.name }}</td>
-                        <td>{{ item.customer.account_number }}</td>
-                        <td>{{ item.transaction_type }}</td>
-                        <td>₹{{ item.amount }}</td>
-                        <td>{{ item.date|date:"d M Y, h:i A" }}</td>
-                    </tr>
-
-                    {% empty %}
-
-                    <tr>
-                        <td colspan="5" class="empty">
-                            No transactions available.
-                        </td>
-                    </tr>
-
-                    {% endfor %}
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-    </div>
-
-</body>
-</html>
+    </section>
+</main>
+{% endblock %}

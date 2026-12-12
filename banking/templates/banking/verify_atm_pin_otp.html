@@ -1,0 +1,74 @@
+{% extends 'banking/base.html' %}
+{% load static %}
+
+{% block title %}Verify ATM PIN OTP | KHARCHA BANK{% endblock %}
+{% block body_class %}kb-auth-page{% endblock %}
+
+{% block content %}
+<header class="kb-topbar">
+    <div class="kb-topbar-left">
+        <a href="{% url 'dashboard' %}" class="kb-brand">
+            <img src="{% static 'banking/images/kharcha-logo.png' %}" alt="KHARCHA BANK Logo" class="kb-brand-logo">
+            <div class="kb-brand-text">
+                <span class="kb-brand-name">KHARCHA BANK</span>
+                <span class="kb-brand-tag">ATM PIN Verification</span>
+            </div>
+        </a>
+    </div>
+    <div class="kb-topbar-actions">
+        <a href="{% url 'dashboard' %}" class="kb-btn kb-btn-ghost-light kb-btn-sm">Dashboard</a>
+    </div>
+</header>
+
+<main class="kb-auth-main">
+    <div class="kb-auth-card">
+        <div class="kb-auth-header">
+            <div class="kb-auth-badge-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <h1>Verify Email OTP</h1>
+            <p>Enter the 6-digit OTP sent to your registered email address</p>
+        </div>
+
+        {% if messages %}
+            <div class="kb-alerts">
+                {% for message in messages %}
+                    <div class="kb-alert {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="kb-form-group">
+                <label class="kb-label" for="id_pin_otp">Enter 6-Digit OTP <span class="required-star">*</span></label>
+                <input
+                    id="id_pin_otp"
+                    type="text"
+                    name="otp"
+                    class="kb-input kb-otp-input"
+                    maxlength="6"
+                    minlength="6"
+                    pattern="[0-9]{6}"
+                    inputmode="numeric"
+                    placeholder="••••••"
+                    autocomplete="one-time-code"
+                    oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,6)"
+                    required
+                    autofocus
+                >
+            </div>
+
+            <button type="submit" class="kb-btn kb-btn-primary kb-btn-lg kb-btn-block">
+                Verify OTP
+            </button>
+        </form>
+
+        <div class="kb-auth-footer">
+            Didn't receive the code?
+            <a href="{% url 'forgot_atm_pin' %}">Request New OTP</a>
+        </div>
+    </div>
+</main>
+{% endblock %}

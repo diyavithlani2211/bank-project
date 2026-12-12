@@ -1,514 +1,358 @@
-
+{% extends 'banking/base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% load tz %}
 
-    <title>KHARCHA BANK - Dashboard</title>
+{% block title %}Dashboard | KHARCHA BANK{% endblock %}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background: #F3F8F5;
-            color: #26332D;
-        }
-
-        /* NAVBAR */
-
-        .navbar {
-            height: 80px;
-            background: #123B32;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 30px;
-            color: white;
-        }
-
-        .nav-left {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .menu-btn {
-            background: #21966B;
-            color: white;
-            border: none;
-            padding: 10px 15px;
-            border-radius: 8px;
-            font-size: 22px;
-            cursor: pointer;
-        }
-
-        .bank-name {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 25px;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
-
-        .bank-name img {
-            width: 55px;
-            height: 55px;
-            object-fit: contain;
-            background: white;
-            border-radius: 10px;
-            padding: 4px;
-        }
-
-        .logout {
-            background: #21966B;
-            color: white;
-            padding: 11px 22px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .logout:hover,
-        .menu-btn:hover {
-            background: #64B88A;
-        }
-
-        /* LAYOUT */
-
-        .layout {
-            display: flex;
-            min-height: calc(100vh - 80px);
-        }
-
-        /* SIDEBAR */
-
-        .sidebar {
-            width: 250px;
-            background: white;
-            padding: 25px 15px;
-            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
-        }
-
-        .sidebar.closed {
-            display: none;
-        }
-
-        .sidebar h3 {
-            color: #123B32;
-            margin-bottom: 25px;
-            padding-left: 12px;
-        }
-
-        .sidebar a {
-            display: block;
-            text-decoration: none;
-            color: #26332D;
-            padding: 14px;
-            margin-bottom: 10px;
-            border-radius: 8px;
-            font-weight: bold;
-        }
-
-        .sidebar a:hover,
-        .sidebar a.active {
-            background: #E3F3EA;
-            color: #21966B;
-        }
-
-        /* MAIN CONTENT */
-
-        .main-content {
-            flex: 1;
-            padding: 30px;
-            min-width: 0;
-        }
-
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 14px;
-            box-shadow: 0 4px 15px rgba(18,59,50,0.07);
-            margin-bottom: 25px;
-        }
-
-        .welcome h2 {
-            color: #123B32;
-            margin-bottom: 25px;
-        }
-
-        /* PERSONAL DETAILS */
-
-        .welcome-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
-        }
-
-        .detail-item {
-            margin-bottom: 20px;
-        }
-
-        .detail-item label {
-            display: block;
-            color: #718078;
-            font-size: 14px;
-            margin-bottom: 7px;
-        }
-
-        .detail-item p {
-            font-weight: bold;
-            color: #123B32;
-            font-size: 16px;
-            overflow-wrap: anywhere;
-        }
-
-        /* BALANCE CARDS */
-
-        .balance-section {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
-            margin-bottom: 25px;
-        }
-
-        .balance-box {
-            background: #123B32;
-            color: white;
-            padding: 28px;
-            border-radius: 14px;
-        }
-
-        .balance-box h3 {
-            font-size: 16px;
-            margin-bottom: 18px;
-            color: #B9DCC9;
-        }
-
-        .balance-box h1 {
-            font-size: 30px;
-        }
-
-        /* DEPOSIT AND WITHDRAW */
-
-        .money-section {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
-        }
-
-        .money-card h3,
-        .atm-card h3 {
-            color: #123B32;
-            margin-bottom: 20px;
-        }
-
-        .money-card input {
-            width: 100%;
-            padding: 14px;
-            border: 1px solid #D5E5DC;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            font-size: 15px;
-            outline: none;
-        }
-
-        .money-card input:focus {
-            border-color: #21966B;
-            box-shadow: 0 0 0 3px rgba(33,150,107,0.12);
-        }
-
-        .money-card button,
-        .atm-card button {
-            width: 100%;
-            padding: 13px;
-            background: #21966B;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .money-card button:hover,
-        .atm-card button:hover {
-            background: #123B32;
-        }
-
-        /* MESSAGES */
-
-        .message {
-            padding: 14px 18px;
-            margin-bottom: 18px;
-            border-radius: 8px;
-            font-weight: bold;
-        }
-
-        .message.success {
-            background: #DDF5E5;
-            color: #17633F;
-        }
-
-        .message.error {
-            background: #FCE4E4;
-            color: #A12D2D;
-        }
-
-        /* RESPONSIVE */
-
-        @media (max-width: 750px) {
-            .navbar {
-                padding: 0 12px;
-            }
-
-            .bank-name {
-                font-size: 17px;
-                gap: 7px;
-            }
-
-            .bank-name img {
-                width: 40px;
-                height: 40px;
-            }
-
-            .main-content {
-                padding: 15px;
-            }
-
-            .welcome-grid,
-            .balance-section,
-            .money-section {
-                grid-template-columns: 1fr;
-                gap: 15px;
-            }
-
-            .sidebar {
-                width: 190px;
-            }
-
-            .logout {
-                padding: 9px 12px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-    <!-- NAVBAR -->
-
-    <div class="navbar">
-
-        <div class="nav-left">
-
-            <button class="menu-btn" onclick="toggleMenu()">☰</button>
-
-            <div class="bank-name">
-                <img src="{% static 'banking/images/kharcha-logo.png' %}"
-                     alt="KHARCHA BANK Logo">
-                <span>KHARCHA BANK</span>
+{% block content %}
+<header class="kb-topbar">
+    <div class="kb-topbar-left">
+        <button type="button" class="kb-menu-toggle" onclick="toggleMenu()" aria-label="Toggle navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a href="{% url 'dashboard' %}" class="kb-brand">
+            <img src="{% static 'banking/images/kharcha-logo.png' %}" alt="KHARCHA BANK Logo" class="kb-brand-logo">
+            <div class="kb-brand-text">
+                <span class="kb-brand-name">KHARCHA BANK</span>
+                <span class="kb-brand-tag">Customer Banking</span>
             </div>
-
-        </div>
-
-        <a href="{% url 'logout' %}" class="logout">Logout</a>
-
+        </a>
     </div>
 
-    <div class="layout">
+    <div class="kb-topbar-actions">
+        <span style="font-size: 13.5px; color: #B4E0CE; font-weight: 500;" class="kb-hide-mobile">
+            @{{ customer.user.username }}
+        </span>
+        <a href="{% url 'logout' %}" class="kb-btn kb-btn-ghost-light kb-btn-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+            Logout
+        </a>
+    </div>
+</header>
 
-        <!-- SIDEBAR CLOSED BY DEFAULT -->
-
-        <div class="sidebar closed" id="sidebar">
-
-            <h3>MENU</h3>
-
-            <a href="{% url 'dashboard' %}" class="active">
-                Dashboard
-            </a>
-
-            <a href="{% url 'transaction_history' %}">
-                Transaction History
-            </a>
-
+<div class="kb-app-shell">
+    <aside class="kb-sidebar" id="sidebar">
+        <div>
+            <div class="kb-sidebar-label">Navigation</div>
+            <nav class="kb-nav-list">
+                <a href="{% url 'dashboard' %}" class="kb-nav-item active">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                    Dashboard
+                </a>
+                <a href="{% url 'transaction_history' %}" class="kb-nav-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+                    Transaction History
+                </a>
+                <a href="{% url 'forgot_atm_pin' %}" class="kb-nav-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    Reset ATM PIN
+                </a>
+            </nav>
         </div>
 
-        <!-- MAIN CONTENT -->
-
-        <div class="main-content">
-
-            <!-- DJANGO MESSAGES -->
-
-            {% if messages %}
-                {% for message in messages %}
-                    <div class="message {{ message.tags }}">
-                        {{ message }}
-                    </div>
-                {% endfor %}
+        <div class="kb-sidebar-footer">
+            <strong>Security Status</strong>
+            {% if customer.atm_pin %}
+                ATM PIN active &bull; OTP enabled
+            {% else %}
+                Action needed: Set your 4-digit ATM PIN
             {% endif %}
+        </div>
+    </aside>
 
-            <!-- WELCOME CARD -->
+    <main class="kb-main">
+        <div class="kb-page-header">
+            <div>
+                <h1 class="kb-page-title">Welcome back, {{ customer.name }}</h1>
+                <p class="kb-page-subtitle">Manage your balance, initiate transfers, and keep your account secure.</p>
+            </div>
+            <a href="{% url 'transaction_history' %}" class="kb-btn kb-btn-outline kb-btn-sm">
+                View Full Statement
+            </a>
+        </div>
 
-            <div class="card welcome">
+        {% if messages %}
+            <div class="kb-alerts">
+                {% for message in messages %}
+                    <div class="kb-alert {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
 
-                <h2>Welcome, {{ customer.user.username }} 👋</h2>
+        <!-- ACCOUNT HERO + PROFILE DETAILS -->
+        <section class="kb-overview-grid">
+            <div class="kb-account-hero-card">
+                <div class="kb-account-top">
+                    <span class="kb-account-badge">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        {{ customer.get_account_type_display }}
+                    </span>
+                    <span class="kb-account-badge" style="background: rgba(16, 138, 94, 0.35);">Active</span>
+                </div>
 
-                <div class="welcome-grid">
+                <div>
+                    <div class="kb-balance-label">Available Balance</div>
+                    <div class="kb-balance-amount tabular-nums">₹ {{ customer.balance }}</div>
+                </div>
 
-                    <div class="welcome-column">
-
-                        <div class="detail-item">
-                            <label>Full Name</label>
-                            <p>{{ customer.name }}</p>
-                        </div>
-
-                        <div class="detail-item">
-                            <label>Email Address</label>
-                            <p>{{ customer.email }}</p>
-                        </div>
-
+                <div class="kb-account-meta">
+                    <div class="kb-account-meta-item">
+                        <small>Account Number</small>
+                        <span class="mono" id="acctNum">{{ customer.account_number }}</span>
+                        <button type="button" class="kb-copy-btn" onclick="copyAccountNumber('{{ customer.account_number }}', this)">Copy</button>
                     </div>
-
-                    <div class="welcome-column">
-
-                        <div class="detail-item">
-                            <label>Account Number</label>
-                            <p>{{ customer.account_number }}</p>
-                        </div>
-
-                        <div class="detail-item">
-                            <label>Mobile Number</label>
-                            <p>{{ customer.mobile }}</p>
-                        </div>
-
+                    <div class="kb-account-meta-item">
+                        <small>Account Holder</small>
+                        <span>{{ customer.name }}</span>
                     </div>
-
                 </div>
-
             </div>
 
-            <!-- BALANCE SECTION -->
-
-            <div class="balance-section">
-
-                <div class="balance-box">
-                    <h3>Total Available Balance</h3>
-                    <h1>₹ {{ customer.balance }}</h1>
+            <div class="kb-card" style="margin-bottom: 0;">
+                <div class="kb-card-header">
+                    <div class="kb-card-title">
+                        <span class="kb-card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        </span>
+                        Customer Profile
+                    </div>
+                    <span style="font-size: 12px; color: var(--kb-text-muted); font-weight: 600;">Verified KYC</span>
                 </div>
 
-                <div class="balance-box">
-                    <h3>Account Type</h3>
-                    <h1>{{ customer.get_account_type_display }}</h1>
+                <div class="kb-details-grid">
+                    <div class="kb-detail-tile">
+                        <label>Full Name</label>
+                        <p>{{ customer.name }}</p>
+                    </div>
+                    <div class="kb-detail-tile">
+                        <label>Account Number</label>
+                        <p class="mono">{{ customer.account_number }}</p>
+                    </div>
+                    <div class="kb-detail-tile">
+                        <label>Email Address</label>
+                        <p>{{ customer.email }}</p>
+                    </div>
+                    <div class="kb-detail-tile">
+                        <label>Mobile Number</label>
+                        <p class="mono">{{ mobile }}</p>
+                    </div>
                 </div>
-
             </div>
+        </section>
 
-            <!-- DEPOSIT AND WITHDRAW -->
-
-            <div class="money-section">
-
-                <div class="card money-card">
-
-                    <h3>💰 Deposit Money</h3>
-
-                    <form method="POST" action="{% url 'deposit' %}">
-                        {% csrf_token %}
-
-                        <input
-                            type="number"
-                            name="amount"
-                            placeholder="Enter Deposit Amount"
-                            min="1"
-                            step="0.01"
-                            required
-                        >
-
-                        <input
-                            type="password"
-                            name="atm_pin"
-                            placeholder="Enter 4 Digit ATM PIN"
-                            maxlength="4"
-                            inputmode="numeric"
-                            pattern="[0-9]{4}"
-                            required
-                        >
-
-                        <button type="submit">Deposit Money</button>
-                    </form>
+        <!-- BANKING OPERATIONS -->
+        <section class="kb-ops-grid">
+            <!-- DEPOSIT -->
+            <div class="kb-card">
+                <div class="kb-card-header">
+                    <div class="kb-card-title">
+                        <span class="kb-card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+                        </span>
+                        Deposit Money
+                    </div>
                 </div>
 
-                <div class="card money-card">
-
-                    <h3>💸 Withdraw Money</h3>
-
-                    <form method="POST" action="{% url 'withdraw' %}">
-
-                        {% csrf_token %}
-
-                        <input
-                            type="number"
-                            name="amount"
-                            placeholder="Enter Withdraw Amount"
-                            min="1"
-                            step="0.01"
-                            required
-                        >
-
-                        <input
-                            type="password"
-                            name="atm_pin"
-                            placeholder="Enter 4 Digit ATM PIN"
-                            maxlength="4"
-                            inputmode="numeric"
-                            pattern="[0-9]{4}"
-                            required
-                        >
-
-                        <button type="submit">Withdraw Money</button>
-
-                    </form>
-
-                </div>
-
-            </div>
-
-            <!-- ATM PIN -->
-
-            <div class="card atm-card">
-
-                <h3>🔐 Generate ATM PIN</h3>
-
-                <form method="POST" action="{% url 'generate_pin' %}">
+                <form method="POST" action="{% url 'deposit' %}">
                     {% csrf_token %}
-                    <button type="submit">Generate ATM PIN</button>
+                    <div class="kb-form-group">
+                        <label class="kb-label" for="id_dep_amt">Amount (INR)</label>
+                        <div class="kb-input-prefix-wrap">
+                            <span class="kb-input-prefix">₹</span>
+                            <input id="id_dep_amt" type="number" name="amount" class="kb-input tabular-nums" placeholder="0.00" min="1" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <div class="kb-form-group">
+                        <label class="kb-label" for="id_dep_pin">4-Digit ATM PIN</label>
+                        <input id="id_dep_pin" type="password" name="atm_pin" class="kb-input mono" placeholder="••••" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" required>
+                    </div>
+
+                    <button type="submit" class="kb-btn kb-btn-primary kb-btn-block">
+                        Send OTP for Deposit
+                    </button>
                 </form>
             </div>
 
-        </div>
+            <!-- WITHDRAW -->
+            <div class="kb-card">
+                <div class="kb-card-header">
+                    <div class="kb-card-title">
+                        <span class="kb-card-icon" style="background: var(--kb-error-bg); color: var(--kb-error-text);">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+                        </span>
+                        Withdraw Money
+                    </div>
+                </div>
 
-    </div>
+                <form method="POST" action="{% url 'withdraw' %}">
+                    {% csrf_token %}
+                    <div class="kb-form-group">
+                        <label class="kb-label" for="id_wd_amt">Amount (INR)</label>
+                        <div class="kb-input-prefix-wrap">
+                            <span class="kb-input-prefix">₹</span>
+                            <input id="id_wd_amt" type="number" name="amount" class="kb-input tabular-nums" placeholder="0.00" min="1" step="0.01" required>
+                        </div>
+                    </div>
 
-    <!-- SIDEBAR SCRIPT -->
+                    <div class="kb-form-group">
+                        <label class="kb-label" for="id_wd_pin">4-Digit ATM PIN</label>
+                        <input id="id_wd_pin" type="password" name="atm_pin" class="kb-input mono" placeholder="••••" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" required>
+                    </div>
 
-    <script>
+                    <button type="submit" class="kb-btn kb-btn-dark kb-btn-block">
+                        Send OTP for Withdrawal
+                    </button>
+                </form>
+            </div>
 
-        function toggleMenu() {
+            <!-- TRANSFER -->
+            <div class="kb-card">
+                <div class="kb-card-header">
+                    <div class="kb-card-title">
+                        <span class="kb-card-icon" style="background: var(--kb-info-bg); color: var(--kb-info-text);">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                        </span>
+                        Transfer Money
+                    </div>
+                </div>
 
-            const sidebar = document.getElementById("sidebar");
+                <form method="POST" action="{% url 'transfer_money' %}">
+                    {% csrf_token %}
+                    <div class="kb-form-group">
+                        <label class="kb-label" for="id_tr_acct">Receiver Account No.</label>
+                        <input id="id_tr_acct" type="text" name="account_number" class="kb-input mono" placeholder="10-digit account number" maxlength="10" minlength="10" pattern="[0-9]{10}" inputmode="numeric" required>
+                    </div>
 
-            sidebar.classList.toggle("closed");
+                    <div class="kb-form-group">
+                        <label class="kb-label" for="id_tr_amt">Amount (INR)</label>
+                        <div class="kb-input-prefix-wrap">
+                            <span class="kb-input-prefix">₹</span>
+                            <input id="id_tr_amt" type="number" name="amount" class="kb-input tabular-nums" placeholder="0.00" min="0.01" step="0.01" required>
+                        </div>
+                    </div>
 
-        }
+                    <div class="kb-form-group">
+                        <label class="kb-label" for="id_tr_pin">4-Digit ATM PIN</label>
+                        <input id="id_tr_pin" type="password" name="atm_pin" class="kb-input mono" placeholder="••••" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" required>
+                    </div>
 
-    </script>
+                    <button type="submit" class="kb-btn kb-btn-primary kb-btn-block">
+                        Transfer Instantly
+                    </button>
+                </form>
+            </div>
+        </section>
 
-</body>
-</html>
+        <!-- ATM PIN MANAGEMENT -->
+        <section class="kb-card kb-security-card">
+            <div class="kb-security-info">
+                <span class="kb-card-icon" style="width: 44px; height: 44px;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <div>
+                    <h3 style="font-size: 16px; color: var(--kb-primary); margin-bottom: 3px;">ATM PIN Security</h3>
+                    <p style="font-size: 13.5px; color: var(--kb-text-secondary);">
+                        {% if customer.atm_pin %}
+                            Your 4-digit ATM PIN is active and encrypted. Reset anytime via email OTP.
+                        {% else %}
+                            Set up your 4-digit ATM PIN to authorize deposits, withdrawals, and transfers.
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+
+            <div class="kb-security-actions">
+                <form method="POST" action="{% url 'generate_pin' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="kb-btn kb-btn-primary">
+                        Set ATM PIN
+                    </button>
+                </form>
+                <a href="{% url 'forgot_atm_pin' %}" class="kb-btn kb-btn-outline">
+                    Forgot ATM PIN?
+                </a>
+            </div>
+        </section>
+
+        <!-- RECENT TRANSACTIONS PREVIEW -->
+        <section class="kb-card" style="margin-bottom: 0;">
+            <div class="kb-card-header">
+                <div class="kb-card-title">
+                    <span class="kb-card-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    </span>
+                    Recent Outgoing &amp; Account Activity
+                </div>
+                <a href="{% url 'transaction_history' %}" style="font-size: 13.5px; font-weight: 600;">See all transactions &rarr;</a>
+            </div>
+
+            <div class="kb-table-wrap">
+                <table class="kb-table">
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Counterparty</th>
+                            <th>Amount</th>
+                            <th>Date &amp; Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for tx in transactions|slice:":5" %}
+                        <tr>
+                            <td>
+                                {% if tx.transaction_type == "Deposit" %}
+                                    <span class="kb-badge kb-badge-deposit">Deposit</span>
+                                {% elif tx.transaction_type == "Withdraw" %}
+                                    <span class="kb-badge kb-badge-withdraw">Withdraw</span>
+                                {% else %}
+                                    <span class="kb-badge kb-badge-sent">Transfer</span>
+                                {% endif %}
+                            </td>
+                            <td class="mono">
+                                {% if tx.transaction_type == "Transfer" and tx.to_customer %}
+                                    To {{ tx.to_customer.account_number }}
+                                {% else %}
+                                    External
+                                {% endif %}
+                            </td>
+                            <td class="tabular-nums" style="font-weight: 700;">₹{{ tx.amount }}</td>
+                            <td style="color: var(--kb-text-secondary);">{{ tx.date|localtime|date:"d M Y, h:i A" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="kb-empty-state">
+                                No recent transactions yet. Your deposits, withdrawals, and transfers will appear here.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function toggleMenu() {
+    const sidebar = document.getElementById("sidebar");
+    if (sidebar) sidebar.classList.toggle("closed");
+}
+
+if (window.innerWidth <= 768) {
+    const sb = document.getElementById("sidebar");
+    if (sb) sb.classList.add("closed");
+}
+
+function copyAccountNumber(text, btn) {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(text).then(function() {
+        const orig = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(function() { btn.textContent = orig; }, 1600);
+    });
+}
+</script>
+{% endblock %}
